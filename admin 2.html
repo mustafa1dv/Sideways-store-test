@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sideways Admin">
+<meta name="theme-color" content="#F5F2EC">
+<title>SIDEWAYS Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2EC;--fg:#111111;--sand:#DED8CD;--olive:#85856D;--line:#cdc6b8;--err:#B3261E;--ok:#3d6b3a;--pad:clamp(16px,4vw,40px)}
+@media(prefers-color-scheme:dark){:root{--bg:#111111;--fg:#F5F2EC;--sand:#26241f;--line:#3a3832;--err:#ff8a80;--ok:#9fd39b}}
+html[lang=ar]{--sans:'Readex Pro',system-ui,sans-serif}html[lang=en]{--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--sans);-webkit-text-size-adjust:100%;min-height:100svh}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.wm{font:700 1.5rem 'Playfair Display',Georgia,serif;letter-spacing:.18em;direction:ltr}
+.testbar{background:#A4553A;color:#fff;text-align:center;font-size:.78rem;padding:.4rem;letter-spacing:.03em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;background:var(--fg);color:var(--bg);border:1px solid var(--fg);cursor:pointer;font-weight:500}
+.btn[disabled]{opacity:.5;cursor:wait}.btn.g{background:none;color:var(--fg)}.btn.s{min-height:44px;padding:0 1rem;font-size:.9rem}
+.lang button{background:none;border:0;min-width:44px;min-height:44px;cursor:pointer;opacity:.5}.lang button[aria-pressed=true]{opacity:1;font-weight:700}
+/* login */
+.login{min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.login .bar{display:flex;justify-content:flex-end;padding:.5rem var(--pad)}
+.lg{width:min(27rem,100%);margin:auto;padding:1rem var(--pad) 4rem;display:grid;gap:1.4rem}
+.lg h1{margin:0;font-size:1.5rem;font-weight:500}.lg .sub{margin:0;opacity:.6;font-size:.92rem}
+.fld{display:grid;gap:.35rem;position:relative}.fld label{font-size:.9rem;opacity:.75}
+.fld input{width:100%;height:52px;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:0;border-bottom:1px solid var(--fg);border-radius:0;padding:0}
+.fld input[dir=ltr]{text-align:start}
+.pw .tg{position:absolute;inset-inline-end:0;bottom:4px;height:44px;min-width:60px;background:none;border:0;cursor:pointer;font-size:.85rem;opacity:.7;text-decoration:underline}
+.pw input{padding-inline-end:4.5rem}
+.msg{padding:.8rem 1rem;background:var(--sand);font-size:.92rem}.msg.e{border-inline-start:3px solid var(--err)}.msg.i{border-inline-start:3px solid var(--olive)}
+.det{display:block;opacity:.6;font-size:.78rem;margin-top:.3rem;direction:ltr;text-align:start}
+/* app shell */
+.app{min-height:100svh;display:grid;grid-template-areas:"top" "main";grid-template-rows:auto 1fr;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.top{grid-area:top;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--fg);display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:calc(.5rem + env(safe-area-inset-top)) var(--pad) .5rem}
+.top .who{display:flex;align-items:baseline;gap:.6rem}.top .who small{opacity:.55;letter-spacing:.06em}
+.tools{display:flex;align-items:center;gap:.2rem}
+@media(max-width:560px){.top{flex-wrap:wrap;row-gap:.2rem}.tools{width:100%;justify-content:space-between}}
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--fg);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:.55rem .2rem;min-height:64px;font-size:.78rem;opacity:.55}
+.tabs a[aria-current]{opacity:1;font-weight:700;box-shadow:inset 0 3px 0 var(--fg)}
+.tabs svg{width:24px;height:24px}
+main{grid-area:main;padding:1.5rem var(--pad) 2rem;max-width:62rem;width:100%}
+main h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:500;margin:0 0 1.2rem}
+.rows{border-top:1px solid var(--line)}.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);min-height:56px}
+.row b{font-weight:500}.ok{color:var(--ok)}.bad{color:var(--err)}
+.soon{padding:2rem 0;opacity:.7}
+@media(min-width:900px){
+ .app{grid-template-areas:"top top" "nav main";grid-template-columns:15rem 1fr;grid-template-rows:auto 1fr;padding-bottom:0}
+ .tabs{position:sticky;top:64px;bottom:auto;inset-inline:auto;z-index:4;grid-area:nav;align-self:start;display:grid;grid-template-columns:1fr;border-top:0;align-self:start;align-content:start;padding:1rem 0}
+ .tabs a{grid-template-columns:24px 1fr;justify-items:start;align-items:center;gap:.8rem;padding:.9rem 1.4rem;font-size:1rem;min-height:56px}
+ .tabs a[aria-current]{box-shadow:inset 3px 0 0 var(--fg)}[dir=rtl] .tabs a[aria-current]{box-shadow:inset -3px 0 0 var(--fg)}
+ main{padding-top:2rem;border-inline-start:1px solid var(--line)}
+}
+
+/* ===== Phase B: products ===== */
+.bar2{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+.bar2 input{flex:1 1 14rem;height:48px;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:0;border-bottom:1px solid var(--fg);border-radius:0}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border:1px solid var(--line);background:none;cursor:pointer;gap:.4rem}
+.chip[aria-pressed=true],.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chip input{position:absolute;opacity:0;pointer-events:none}.seg{display:flex;flex-wrap:wrap;gap:.4rem}.seg .chip{position:relative}
+.pl{border-top:1px solid var(--line)}
+.pr{display:grid;grid-template-columns:64px 1fr;gap:.2rem .9rem;padding:.9rem 0;border-bottom:1px solid var(--line);align-items:start}
+.pr .th{display:block;width:64px;height:80px;background:var(--sand);object-fit:cover}
+.pr h3{margin:0;font-size:1.02rem;font-weight:500}.pr .o{opacity:.6;font-size:.85rem}.pr .meta{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center;margin-top:.3rem}
+.pill{display:inline-block;padding:0 .6rem;font-size:.78rem;border:1px solid currentColor;line-height:1.7}.pill.live{color:var(--ok)}.pill.draft{color:var(--olive)}.pill.arch{opacity:.6}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.sel{height:44px;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);padding:0 .6rem;border-radius:0}
+.g2{display:grid;gap:1rem}@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}}
+form .fld{margin-bottom:1rem}.fld textarea,.fld select{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);padding:.7rem;border-radius:0}.fld select{height:48px;padding:0 .6rem}.fld textarea{min-height:7rem;resize:vertical}
+.fld .help{font-size:.82rem;opacity:.6}.ferr{color:var(--err);font-size:.85rem;min-height:1px}
+.chk{display:flex;align-items:center;gap:.7rem;min-height:48px;cursor:pointer}.chk input{width:24px;height:24px;accent-color:var(--fg)}
+.sec{margin:1.6rem 0 .6rem;font-size:1.05rem;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:.4rem}
+.savebar{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));display:flex;gap:.6rem;justify-content:space-between;background:var(--bg);border-top:1px solid var(--fg);padding:.7rem 0;margin-top:1.5rem}
+@media(min-width:900px){.savebar{bottom:0}}
+.toast{position:fixed;inset-inline:1rem;bottom:calc(84px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:calc(100% - 2rem);background:var(--fg);color:var(--bg);padding:.8rem 1.2rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.toast.on{opacity:1}.toast.bad{background:var(--err);color:#fff}@media(min-width:900px){.toast{bottom:24px}}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}.crow h3{margin:0;font-size:1rem;font-weight:500}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ====== CONNECTION (public values only; the secret/service key is never used here) ====== */
+const SB={url:"https://doibgpvpnmcdvwhjrzcp.supabase.co",key:"sb_publishable_bXIZFfG2APhmWjJPv_vYCw_XiY4-vPF"};
+const TEST=true, IDLE_MS=60*60*1000; /* auto sign-out after 60 minutes without touching the screen */
+const T={ar:{
+ dir:'rtl',title:'لوحة إدارة سايدويز',signin:'تسجيل الدخول',sub:'ادخل بحساب الإدارة الخاص بك.',email:'البريد الإلكتروني',pass:'كلمة المرور',show:'إظهار',hide:'إخفاء',go:'دخول',going:'جارٍ الدخول…',out:'خروج',store:'المتجر',
+ home:'الرئيسية',products:'المنتجات',orders:'الطلبات',settings:'الإعدادات',welcome:'أهلاً بك',connected:'الاتصال بقاعدة البيانات',adminok:'حسابك مفعّل كمسؤول',cp:'المنتجات في قاعدة البيانات (كل الحالات)',co:'الطلبات المحفوظة',checking:'جارٍ الفحص…',working:'يعمل',failed:'لا يعمل',
+ soonP:'إدارة المنتجات (إضافة، تعديل، أرشفة، صور، مخزون) تُضاف في المراحل B إلى D.',soonO:'إدارة الطلبات والإحصائيات تُضاف في المراحل E وF.',soonS:'إعدادات المتجر والأمان تُضاف في المرحلة G.',soon:'قريباً',
+ need:'اكتب البريد الإلكتروني وكلمة المرور.',bad:'البريد الإلكتروني أو كلمة المرور غير صحيحة.',many:'محاولات كثيرة. انتظر دقيقة ثم جرّب مرة ثانية.',net:'تعذّر الاتصال. افتح هذه الصفحة في Safari (وليس داخل Claude) وتأكد من الإنترنت.',notadmin:'هذا الحساب ليس حساب إدارة، تم تسجيل الخروج.',expired:'انتهت الجلسة. سجّل الدخول من جديد.',idle:'تم تسجيل الخروج لعدم النشاط. سجّل الدخول من جديد.',gen:'صار خطأ. جرّب مرة ثانية.',unconf:'الحساب غير مفعّل بعد.',provoff:'تسجيل الدخول بالبريد وكلمة المرور مغلق في إعدادات Supabase. فعّل مزوّد Email (وأبقِ خيار السماح بمستخدمين جدد مغلقاً).',banned:'هذا الحساب موقوف.',key:'مفتاح الاتصال بقاعدة البيانات غير مقبول. أرسل سطر Details إلى Claude.',srv:'خدمة Supabase فيها مشكلة مؤقتة. جرّب بعد دقيقة.',adminfail:'تم الدخول لكن تعذّر التحقق من صلاحية الإدارة. جرّب مرة ثانية.',pAdd:'إضافة منتج',pSearch:'ابحث بالاسم أو المعرّف…',all:'الكل',live:'مباشر',draft:'مسودة',arch:'مؤرشف',noProd:'لا توجد منتجات مطابقة.',loading:'جارٍ التحميل…',retry:'إعادة المحاولة',
+pEdit:'تعديل',pNew:'منتج جديد',back:'رجوع',save:'حفظ',saving:'جارٍ الحفظ…',saved:'تم الحفظ',nameAr:'الاسم بالعربي',nameEn:'الاسم بالإنجليزي',descAr:'الوصف بالعربي',descEn:'الوصف بالإنجليزي',
+slug:'المعرّف (يظهر في رابط المنتج)',slugHelp:'أحرف إنجليزية صغيرة وأرقام وشرطات فقط. لا يمكن تغييره بعد الإنشاء.',cat:'التصنيف',color:'اللون',colls:'المجموعات',price:'السعر (د.ع)',sale:'سعر التخفيض (د.ع)',
+priceHelp:'اترك السعر فارغاً لتظهر كلمة «قريباً» في المتجر.',status:'الحالة',statusHelp:'مباشر = ظاهر في المتجر. مسودة أو مؤرشف = مخفي (لا يُحذف أي شيء).',hpTitle:'الصفحة الرئيسية',hpNew:'إظهاره في «وصل حديثاً»',hpFeat:'تمييزه في البانر الرئيسي',
+dup:'نسخ',dupDone:'تم إنشاء نسخة كمسودة',moveUp:'للأعلى',moveDown:'للأسفل',orderHint:'الترتيب متاح عند عرض «الكل» بدون بحث.',moved:'تم تغيير الترتيب',cats:'التصنيفات',catAdd:'إضافة تصنيف',catEdit:'تعديل التصنيف',
+catParent:'تصنيف رئيسي (اختياري)',catNone:'— بدون —',catActive:'ظاهر',catSort:'الترتيب (رقم)',catUsed:'منتجات',catHideWarn:'هذا التصنيف فيه منتجات مباشرة. تخفيه؟',discard:'عندك تعديلات غير محفوظة. تتركها؟',
+vReq:'هذا الحقل مطلوب.',vSlug:'المعرّف غير صالح (أحرف إنجليزية صغيرة وأرقام وشرطات).',vSlugUsed:'هذا المعرّف مستخدم من قبل.',vPrice:'اكتب رقماً صحيحاً بدون فواصل.',vSale:'سعر التخفيض يحتاج سعراً، ويجب أن يكون أقل منه.',
+eDup:'هذا المعرّف مستخدم من قبل.',eCheck:'قيمة غير مقبولة. راجع الأسماء والأسعار.',eRls:'ليست لديك صلاحية. سجّل الدخول من جديد.',eGen:'تعذّر التنفيذ.',stockLater:'المقاسات والمخزون تُدار في المرحلة C.',
+sample:'تجريبي',isNew:'جديد',isFeat:'مميّز',autoNew:'مجموعة «وصل حديثاً» تلقائية: استخدم خيار «الصفحة الرئيسية» بالأسفل.',liveNoPrice:'تنبيه: المنتج المباشر بدون سعر يظهر «قريباً» ولا يمكن طلبه.',catSaved:'تم حفظ التصنيف',created:'تم إنشاء المنتج'},
+en:{
+ dir:'ltr',title:'SIDEWAYS Admin',signin:'Sign in',sub:'Sign in with your admin account.',email:'Email',pass:'Password',show:'Show',hide:'Hide',go:'Sign in',going:'Signing in…',out:'Sign out',store:'Store',
+ home:'Home',products:'Products',orders:'Orders',settings:'Settings',welcome:'Welcome',connected:'Database connection',adminok:'Your account is active as admin',cp:'Products in the database (all statuses)',co:'Saved orders',checking:'Checking…',working:'Working',failed:'Not working',
+ soonP:'Product management (add, edit, archive, photos, stock) arrives in Phases B to D.',soonO:'Orders and statistics arrive in Phases E and F.',soonS:'Store settings and security arrive in Phase G.',soon:'Coming soon',
+ need:'Enter your email and password.',bad:'Email or password is incorrect.',many:'Too many attempts. Wait a minute and try again.',net:'Could not connect. Open this page in Safari (not inside Claude) and check your internet.',notadmin:'This account is not an admin account. You were signed out.',expired:'Your session ended. Please sign in again.',idle:'Signed out after a period of no activity. Please sign in again.',gen:'Something went wrong. Please try again.',unconf:'This account is not confirmed yet.',provoff:'Email and password sign-in is switched off in Supabase. Turn the Email provider on (keep new sign-ups off).',banned:'This account is suspended.',key:'The database connection key was not accepted. Send the Details line to Claude.',srv:'Supabase has a temporary problem. Try again in a minute.',adminfail:'Signed in, but the admin check failed. Please try again.',pAdd:'Add product',pSearch:'Search by name or ID…',all:'All',live:'Live',draft:'Draft',arch:'Archived',noProd:'No matching products.',loading:'Loading…',retry:'Try again',
+pEdit:'Edit',pNew:'New product',back:'Back',save:'Save',saving:'Saving…',saved:'Saved',nameAr:'Arabic name',nameEn:'English name',descAr:'Arabic description',descEn:'English description',
+slug:'ID (appears in the product link)',slugHelp:'Lowercase English letters, numbers and hyphens only. Cannot be changed after creation.',cat:'Category',color:'Color',colls:'Collections',price:'Price (IQD)',sale:'Sale price (IQD)',
+priceHelp:'Leave the price empty to show “Coming soon” in the store.',status:'Status',statusHelp:'Live = visible in the store. Draft or Archived = hidden (nothing is deleted).',hpTitle:'Homepage',hpNew:'Show in “New Arrivals”',hpFeat:'Feature in the main banner',
+dup:'Duplicate',dupDone:'Draft copy created',moveUp:'Move up',moveDown:'Move down',orderHint:'Reordering works when viewing “All” without a search.',moved:'Order updated',cats:'Categories',catAdd:'Add category',catEdit:'Edit category',
+catParent:'Parent category (optional)',catNone:'— none —',catActive:'Visible',catSort:'Order (number)',catUsed:'products',catHideWarn:'This category has live products. Hide it?',discard:'You have unsaved changes. Leave without saving?',
+vReq:'This field is required.',vSlug:'Invalid ID (lowercase English letters, numbers, hyphens).',vSlugUsed:'This ID is already used.',vPrice:'Enter a whole number with no commas.',vSale:'A sale price needs a price and must be lower than it.',
+eDup:'This ID is already used.',eCheck:'Value not accepted. Check names and prices.',eRls:'You do not have permission. Please sign in again.',eGen:'Could not complete the action.',stockLater:'Sizes and stock are managed in Phase C.',
+sample:'Sample',isNew:'New',isFeat:'Featured',autoNew:'“New Arrivals” is automatic: use the “Homepage” option below.',liveNoPrice:'Note: a Live product with no price shows “Coming soon” and cannot be ordered.',catSaved:'Category saved',created:'Product created'}};
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},sv=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let lang=ld('sw_admin_lang','ar');if(!T[lang])lang='ar';
+let S=ld('sw_admin_session',null),notice=null,detail='',showPw=false;
+const t=k=>T[lang][k];
+/* ---- Supabase Auth (plain web requests, no library) ---- */
+async function authCall(path,body,token){
+ const r=await fetch(SB.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});
+ const raw=await r.text();let j={};try{j=JSON.parse(raw)}catch(e){}
+ if(!r.ok)throw Object.assign(new Error(j.msg||j.error_description||j.message||raw.slice(0,80)||('HTTP '+r.status)),{status:r.status,code:j.error_code||j.error||''});
+ return j}
+function setSession(j){S={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||(S&&S.email)||''};sv('sw_admin_session',S)}
+async function refreshNow(){try{setSession(await authCall('token?grant_type=refresh_token',{refresh_token:S.refresh_token}))}catch(e){throw new Error('SESSION_EXPIRED')}}
+async function fresh(){if(S.expires_at-Date.now()/1000<90)await refreshNow()}
+/* ---- data access as the signed-in admin (the database decides what is allowed) ---- */
+async function api(path,o={},raw){
+ await fresh();
+ const go=()=>fetch(SB.url+'/rest/v1/'+path,{method:o.method||'GET',headers:{apikey:SB.key,Authorization:'Bearer '+S.access_token,'Content-Type':'application/json',...(o.headers||{})},body:o.body});
+ let r=await go();if(r.status===401){await refreshNow();r=await go()}
+ if(raw)return r;
+ const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+ if(!r.ok)throw Object.assign(new Error((j&&(j.message||j.msg))||('HTTP '+r.status)),{status:r.status,code:(j&&j.code)||''});
+ return j}
+async function total(table){const r=await api(table+'?select=id',{headers:{Prefer:'count=exact',Range:'0-0'}},true);if(!r.ok)throw new Error('HTTP '+r.status);const cr=r.headers.get('content-range');if(cr&&cr.includes('/'))return cr.split('/')[1];return (await api(table+'?select=id')).length}
+const isAdmin=async()=>(await api('rpc/is_admin',{method:'POST',body:'{}'}))===true;
+/* ---- sign in / out ---- */
+async function logout(reason){
+ const tok=S&&S.access_token;S=null;sv('sw_admin_session',null);clearTimeout(idleT);
+ if(tok){try{await authCall('logout',null,tok)}catch(e){}}
+ notice=reason?{k:reason,type:reason==='expired'||reason==='idle'||reason==='notadmin'?'i':'e'}:null;detail='';render()}
+let idleT;const bump=()=>{clearTimeout(idleT);if(S)idleT=setTimeout(()=>logout('idle'),IDLE_MS)};
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,bump,{passive:true}));
+async function doLogin(email,password){
+ notice=null;detail='';let stage='signin';
+ try{
+  setSession(await authCall('token?grant_type=password',{email,password}));
+  stage='admincheck';
+  if(!(await isAdmin())){await logout('notadmin');return}
+  bump();location.hash='#home';render()
+ }catch(e){
+  S=null;sv('sw_admin_session',null);
+  const c=(e.code||'')+'',m=e.message||'';let k='gen';
+  if(e instanceof TypeError)k='net';
+  else if(stage==='admincheck')k='adminfail';
+  else if(c==='email_provider_disabled'||/logins are disabled|provider.*disabled/i.test(m))k='provoff';
+  else if(c==='invalid_credentials'||/invalid login credentials/i.test(m))k='bad';
+  else if(c==='user_banned'||/banned/i.test(m))k='banned';
+  else if(/not_confirmed/.test(c)||/not confirmed/i.test(m))k='unconf';
+  else if(e.status===429||/rate_limit/.test(c))k='many';
+  else if(e.status===401||/api key|apikey|no_authorization/i.test(c+m))k='key';
+  else if(e.status>=500)k='srv';
+  notice={k,type:'e'};detail=e instanceof TypeError?'Failed to fetch':('HTTP '+(e.status||'-')+' · '+(c||'no code')+' · '+m);
+  render()}}
+/* ---- screens ---- */
+const ICON={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',products:'<path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/>',orders:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
+const R=()=>{const h=(location.hash||'#home').slice(1);if(h==='categories')return{tab:'products',v:'cats'};if(h==='product-new')return{tab:'products',v:'edit',id:null};if(h.startsWith('product-'))return{tab:'products',v:'edit',id:h.slice(8)};return{tab:ICON[h]?h:'home',v:'list'}};
+const route=()=>R().tab;
+function loginView(){
+ return `<div class="login">${TEST?'<div class="testbar">TEST COPY · not the live store</div>':''}<div class="bar"><div class="lang" role="group" aria-label="Language"><button data-act="lang" data-l="ar" aria-pressed="${lang==='ar'}">AR</button><button data-act="lang" data-l="en" aria-pressed="${lang==='en'}">EN</button></div></div>
+ <form class="lg" id="lf" novalidate><div class="wm">SIDEWAYS</div><div><h1>${t('signin')}</h1><p class="sub">${t('sub')}</p></div>
+ ${notice?`<div class="msg ${notice.type}" role="alert">${t(notice.k)}${detail?`<span class="det">Details: ${esc(detail)}</span>`:''}</div>`:''}
+ <div class="fld"><label for="em">${t('email')}</label><input id="em" name="email" type="email" dir="ltr" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+ <div class="fld pw"><label for="pw">${t('pass')}</label><input id="pw" name="password" type="${showPw?'text':'password'}" dir="ltr" autocomplete="current-password" required><button type="button" class="tg" data-act="pw">${showPw?t('hide'):t('show')}</button></div>
+ <button class="btn" type="submit" id="gobtn">${t('go')}</button></form></div>`}
+function appView(){
+ const r=route();
+ const tab=k=>`<a href="#${k}"${r===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg><span>${t(k)}</span></a>`;
+ let body='';
+ if(r==='home')body=`<h1>${t('welcome')}</h1><div class="rows"><div class="row"><span>${t('connected')}</span><b id="st-c">${t('checking')}</b></div><div class="row"><span>${t('adminok')}</span><b id="st-a" dir="ltr">${esc(S.email)}</b></div><div class="row"><span>${t('cp')}</span><b id="c-p">…</b></div><div class="row"><span>${t('co')}</span><b id="c-o">…</b></div></div>`;
+ else if(r==='products')body='<div id="pv"></div>';else body=`<h1>${t(r)}</h1><p class="soon">${t('soon')} — ${t(r==='orders'?'soonO':'soonS')}</p>`;
+ return `${TEST?'<div class="testbar">TEST COPY · not the live store</div>':''}<div class="app"><header class="top"><div class="who"><span class="wm">SIDEWAYS</span><small>ADMIN</small></div><div class="tools"><a class="btn g s" href="./">${t('store')}</a><div class="lang" role="group" aria-label="Language"><button data-act="lang" data-l="ar" aria-pressed="${lang==='ar'}">AR</button><button data-act="lang" data-l="en" aria-pressed="${lang==='en'}">EN</button></div><button class="btn g s" data-act="out">${t('out')}</button></div></header>
+ <nav class="tabs" aria-label="Main">${tab('home')}${tab('products')}${tab('orders')}${tab('settings')}</nav><main>${body}</main></div><div id="toast" class="toast" role="status" aria-live="polite"></div>`}
+async function loadHome(){
+ try{const[p,o]=await Promise.all([total('products'),total('orders')]);const c=$('#st-c');if(!c)return;c.textContent=t('working');c.className='ok';$('#c-p').textContent=p;$('#c-o').textContent=o}
+ catch(e){if(e.message==='SESSION_EXPIRED'){logout('expired');return}const c=$('#st-c');if(c){c.textContent=t('failed')+' ('+e.message+')';c.className='bad'}}}
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=T[lang].dir;document.title=t('title');
+ $('#root').innerHTML=S?appView():loginView();
+ if(S)mount()}
+/* ====== PHASE B: product management ====== */
+const D={p:[],cats:[],colls:[],colors:[],ok:false},UI={q:'',st:'all',dirty:false,catEdit:null,slugTouched:false};
+const imgUrl=p=>SB.url+'/storage/v1/object/public/product-images/'+p.split('/').map(encodeURIComponent).join('/');
+const nmOf=o=>lang==='ar'?o.name_ar:o.name_en,pn=p=>nmOf(p),po=p=>lang==='ar'?p.name_en:p.name_ar;
+const money=n=>n>0?Number(n).toLocaleString('en-US')+(lang==='ar'?' د.ع':' IQD'):t('soon');
+const SL={active:'live',draft:'draft',archived:'arch'};
+const slugify=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const numIn=s=>{s=String(s||'').replace(/[٠-٩]/g,c=>String.fromCharCode(c.charCodeAt(0)-1584)).replace(/[,\s٬]/g,'');if(s==='')return null;return /^\d{1,9}$/.test(s)?+s:NaN};
+function toast(m,bad){const e=$('#toast');if(!e)return;e.textContent=m;e.className='toast on'+(bad?' bad':'');clearTimeout(toast.h);toast.h=setTimeout(()=>{e.className='toast'},3200)}
+function friendly(e){if(e.message==='SESSION_EXPIRED'){logout('expired');return ''}const c=e.code+'';if(c==='23505')return t('eDup');if(c==='23514')return t('eCheck');if(c==='42501'||e.status===403)return t('eRls');return t('eGen')+' ('+(c||e.status||'')+' '+(e.message||'')+')'}
+async function loadAll(){
+ const[p,c,l,k]=await Promise.all([api('products?select=id,slug,name_ar,name_en,description_ar,description_en,price_iqd,sale_price_iqd,status,is_featured,is_new,is_sample,sort_order,category_id,color_id,created_at,product_variants(id,size,stock_qty,sort_order),product_images(storage_path,role,sort_order),product_collections(collection_id)&order=sort_order.asc,created_at.desc'),api('categories?select=*&order=sort_order.asc,name_en.asc'),api('collections?select=id,slug,name_ar,name_en,is_auto_new,is_active,sort_order&order=sort_order.asc'),api('colors?select=id,slug,name_ar,name_en,hex&order=name_en.asc')]);
+ D.p=p;D.cats=c;D.colls=l;D.colors=k;D.ok=true}
+function errBox(h,e){h.innerHTML=`<div class="msg e">${esc(friendly(e)||'')}<span class="det">Details: ${esc(e.message)}</span></div><p><button class="btn" data-act="reload">${t('retry')}</button></p>`}
+function mount(){const r=R();if(r.tab==='home')loadHome();else if(r.tab==='products'){if(r.v==='cats')mountCats();else if(r.v==='edit')mountEdit(r.id);else mountList()}}
+/* ---- list ---- */
+const mainImg=p=>{const im=(p.product_images||[]).slice().sort((a,b)=>(b.role==='main')-(a.role==='main')||a.sort_order-b.sort_order)[0];return im?imgUrl(im.storage_path):''};
+function filtered(){const q=UI.q.trim().toLowerCase();return D.p.filter(p=>(UI.st==='all'||p.status===UI.st)&&(!q||[p.name_ar,p.name_en,p.slug].some(x=>(x||'').toLowerCase().includes(q))))}
+function rowHTML(p,canMove){
+ const i=D.p.indexOf(p),im=mainImg(p),fl=[p.is_sample?t('sample'):'',p.is_new?t('isNew'):'',p.is_featured?t('isFeat'):''].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join(' ');
+ const pr=p.sale_price_iqd>0?`<b>${money(p.sale_price_iqd)}</b> <s class="o">${money(p.price_iqd)}</s>`:`<b>${money(p.price_iqd)}</b>`;
+ return `<div class="pr"><a href="#product-${p.id}">${im?`<img class="th" src="${esc(im)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:'<div class="th"></div>'}</a>
+ <div><a href="#product-${p.id}"><h3>${esc(pn(p))}</h3></a><div class="o">${esc(po(p))} · <span dir="ltr">${esc(p.slug)}</span></div><div class="meta"><span class="pill ${p.status==='active'?'live':p.status==='draft'?'draft':'arch'}">${t(SL[p.status])}</span> ${pr} ${fl}</div></div>
+ <div class="acts"><select class="sel" data-act="st" data-id="${p.id}" aria-label="${t('status')}">${['active','draft','archived'].map(s=>`<option value="${s}"${p.status===s?' selected':''}>${t(SL[s])}</option>`).join('')}</select>
+ <a class="btn g s" href="#product-${p.id}">${t('pEdit')}</a><button class="btn g s" data-act="dup" data-id="${p.id}">${t('dup')}</button>
+ ${canMove?`<button class="btn g s" data-act="up" data-id="${p.id}" aria-label="${t('moveUp')}"${i===0?' disabled':''}>↑</button><button class="btn g s" data-act="down" data-id="${p.id}" aria-label="${t('moveDown')}"${i===D.p.length-1?' disabled':''}>↓</button>`:''}</div></div>`}
+function refreshList(){const l=$('#plist');if(!l)return;const canMove=UI.st==='all'&&!UI.q.trim(),a=filtered();
+ l.innerHTML=a.length?a.map(p=>rowHTML(p,canMove)).join(''):`<p class="soon">${t('noProd')}</p>`;
+ const cnt=k=>k==='all'?D.p.length:D.p.filter(p=>p.status===k).length;
+ $('#chips').innerHTML=[['all',t('all')],['active',t('live')],['draft',t('draft')],['archived',t('arch')]].map(([k,l])=>`<button class="chip" data-act="chip" data-k="${k}" aria-pressed="${UI.st===k}">${l} <small>${cnt(k)}</small></button>`).join('');
+ const hint=$('#ohint');if(hint)hint.hidden=canMove}
+async function mountList(){const h=$('#pv');h.innerHTML=`<h1>${t('products')}</h1><p class="soon">${t('loading')}</p>`;
+ try{await loadAll()}catch(e){errBox(h,e);return}
+ h.innerHTML=`<h1>${t('products')}</h1><div class="bar2"><input type="search" id="q" value="${esc(UI.q)}" placeholder="${t('pSearch')}" aria-label="${t('pSearch')}" autocomplete="off"><a class="btn s" href="#product-new">+ ${t('pAdd')}</a><a class="btn g s" href="#categories">${t('cats')}</a></div><div class="chips" id="chips"></div><p class="o" id="ohint" hidden style="opacity:.6;font-size:.85rem">${t('orderHint')}</p><div class="pl" id="plist"></div>`;refreshList()}
+async function setStatus(id,st,el){const p=D.p.find(x=>x.id===id),old=p.status;p.status=st;
+ try{await api('products?id=eq.'+id,{method:'PATCH',body:JSON.stringify({status:st})});toast(t('saved')+(st==='active'&&!(p.price_iqd>0)?' · '+t('liveNoPrice'):''));refreshList()}
+ catch(e){p.status=old;if(el)el.value=old;toast(friendly(e),true)}}
+async function moveP(id,dir){const arr=D.p.slice(),i=arr.findIndex(x=>x.id===id),j=i+dir;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];
+ const jobs=[];arr.forEach((p,k)=>{const so=(k+1)*10;if(p.sort_order!==so)jobs.push([p,so])});
+ const keep=D.p.map(p=>p.sort_order);jobs.forEach(([p,so])=>p.sort_order=so);D.p=arr;refreshList();
+ try{for(const[p,so]of jobs)await api('products?id=eq.'+p.id,{method:'PATCH',body:JSON.stringify({sort_order:so})});toast(t('moved'))}
+ catch(e){toast(friendly(e),true);try{await loadAll();refreshList()}catch(x){}}}
+async function dupProduct(id){const p=D.p.find(x=>x.id===id);if(!p)return;
+ let base=p.slug.replace(/-copy(-\d+)?$/,'')+'-copy',sl=base,n=2;while(D.p.some(x=>x.slug===sl))sl=base+'-'+n++;
+ const max=Math.max(0,...D.p.map(x=>x.sort_order));
+ try{const[np]=await api('products',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({slug:sl,name_ar:p.name_ar+' (نسخة)',name_en:p.name_en+' (copy)',description_ar:p.description_ar,description_en:p.description_en,category_id:p.category_id,color_id:p.color_id,price_iqd:p.price_iqd,sale_price_iqd:p.sale_price_iqd,status:'draft',is_new:p.is_new,is_featured:false,is_sample:false,sort_order:max+10})});
+  const cl=(p.product_collections||[]).map(c=>({product_id:np.id,collection_id:c.collection_id}));if(cl.length)await api('product_collections',{method:'POST',body:JSON.stringify(cl)});
+  const vs=(p.product_variants||[]).slice().sort((a,b)=>a.sort_order-b.sort_order).map(v=>({product_id:np.id,size:v.size,stock_qty:null,sort_order:v.sort_order}));
+  await api('product_variants',{method:'POST',body:JSON.stringify(vs.length?vs:[{product_id:np.id,size:null,stock_qty:null,sort_order:0}])});
+  await loadAll();toast(t('dupDone'));location.hash='#product-'+np.id}
+ catch(e){toast(friendly(e),true)}}
+/* ---- add / edit ---- */
+function formHTML(p){const nw=!p;p=p||{status:'draft',is_new:false,is_featured:false,category_id:(D.cats.find(c=>c.slug==='socks')||D.cats[0]||{}).id,color_id:'',product_collections:[]};
+ const sel=new Set((p.product_collections||[]).map(x=>x.collection_id)),o=(v,l,cur)=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`;
+ const cn=c=>{const par=D.cats.find(x=>x.id===c.parent_id);return (par?nmOf(par)+' › ':'')+nmOf(c)};
+ const fl=(id,label,inner,help)=>`<div class="fld"><label for="${id}">${label}</label>${inner}${help?`<span class="help">${help}</span>`:''}<span class="ferr" id="e-${id.slice(2)}"></span></div>`;
+ return `<form id="pf" novalidate data-id="${p.id||''}">
+ <div class="g2">${fl('f-name_ar',t('nameAr'),`<input id="f-name_ar" dir="rtl" value="${esc(p.name_ar)}" autocomplete="off">`)}${fl('f-name_en',t('nameEn'),`<input id="f-name_en" dir="ltr" value="${esc(p.name_en)}" autocomplete="off">`)}</div>
+ <div class="g2">${fl('f-desc_ar',t('descAr'),`<textarea id="f-desc_ar" dir="rtl">${esc(p.description_ar)}</textarea>`)}${fl('f-desc_en',t('descEn'),`<textarea id="f-desc_en" dir="ltr">${esc(p.description_en)}</textarea>`)}</div>
+ ${fl('f-slug',t('slug'),`<input id="f-slug" dir="ltr" value="${esc(p.slug)}"${nw?'':' readonly'} autocapitalize="none" autocomplete="off" spellcheck="false">`,nw?t('slugHelp'):'')}
+ <div class="g2">${fl('f-cat',t('cat'),`<select id="f-cat">${D.cats.filter(c=>c.is_active||c.id===p.category_id).map(c=>o(c.id,cn(c),p.category_id)).join('')}</select>`)}${fl('f-color',t('color'),`<select id="f-color">${o('','—',p.color_id||'')}${D.colors.map(c=>o(c.id,nmOf(c),p.color_id)).join('')}</select>`)}</div>
+ <div class="g2">${fl('f-price',t('price'),`<input id="f-price" dir="ltr" inputmode="numeric" value="${p.price_iqd==null?'':p.price_iqd}" autocomplete="off">`,t('priceHelp'))}${fl('f-sale',t('sale'),`<input id="f-sale" dir="ltr" inputmode="numeric" value="${p.sale_price_iqd==null?'':p.sale_price_iqd}" autocomplete="off">`)}</div>
+ <div class="sec">${t('status')}</div><div class="seg" role="radiogroup">${['active','draft','archived'].map(s=>`<label class="chip${p.status===s?' on':''}"><input type="radio" name="status" value="${s}"${p.status===s?' checked':''}>${t(SL[s])}</label>`).join('')}</div><p class="help o" style="opacity:.6;font-size:.85rem">${t('statusHelp')}</p>
+ <div class="sec">${t('hpTitle')}</div><label class="chk"><input type="checkbox" id="f-new"${p.is_new?' checked':''}>${t('hpNew')}</label><label class="chk"><input type="checkbox" id="f-feat"${p.is_featured?' checked':''}>${t('hpFeat')}</label>
+ <div class="sec">${t('colls')}</div>${D.colls.filter(c=>c.is_active&&!c.is_auto_new).map(c=>`<label class="chk"><input type="checkbox" name="coll" value="${c.id}"${sel.has(c.id)?' checked':''}>${esc(nmOf(c))}</label>`).join('')}<p class="help o" style="opacity:.6;font-size:.85rem">${t('autoNew')}</p>
+ ${nw?'':`<p class="help o" style="opacity:.6;font-size:.85rem">${t('stockLater')}</p>`}
+ <div class="savebar"><a class="btn g" href="#products">${t('back')}</a>${nw?'':`<button class="btn g" type="button" data-act="dupone" data-id="${p.id}">${t('dup')}</button>`}<button class="btn" type="submit" id="savebtn">${t('save')}</button></div></form>`}
+async function mountEdit(id){const h=$('#pv');h.innerHTML=`<p class="soon">${t('loading')}</p>`;UI.dirty=false;UI.slugTouched=!!id;
+ try{await loadAll()}catch(e){errBox(h,e);return}
+ const p=id?D.p.find(x=>x.id===id):null;if(id&&!p){h.innerHTML=`<h1>${t('products')}</h1><p class="soon">${t('noProd')}</p><a class="btn g" href="#products">${t('back')}</a>`;return}
+ h.innerHTML=`<h1>${id?esc(pn(p)):t('pNew')}</h1>`+formHTML(p)}
+function vErr(k,msg){const e=$('#e-'+k);if(e)e.textContent=msg||''}
+async function saveProduct(id){
+ const g=s=>$(s).value.trim(),isNew=!id;['name_ar','name_en','slug','price','sale'].forEach(k=>vErr(k,''));let bad=null;const fail=(k,m)=>{vErr(k,t(m));bad=bad||k};
+ const v={name_ar:g('#f-name_ar'),name_en:g('#f-name_en'),description_ar:g('#f-desc_ar'),description_en:g('#f-desc_en'),category_id:$('#f-cat').value,color_id:$('#f-color').value||null,price_iqd:numIn($('#f-price').value),sale_price_iqd:numIn($('#f-sale').value),status:(document.querySelector('input[name=status]:checked')||{}).value||'draft',is_new:$('#f-new').checked,is_featured:$('#f-feat').checked};
+ if(!v.name_ar)fail('name_ar','vReq');if(!v.name_en)fail('name_en','vReq');
+ if(Number.isNaN(v.price_iqd))fail('price','vPrice');if(Number.isNaN(v.sale_price_iqd))fail('sale','vPrice');
+ if(!bad&&v.sale_price_iqd!=null&&(v.price_iqd==null||v.sale_price_iqd>=v.price_iqd))fail('sale','vSale');
+ let slug=g('#f-slug');if(isNew){if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))fail('slug','vSlug');else if(D.p.some(x=>x.slug===slug))fail('slug','vSlugUsed')}
+ if(bad){const el=$('#f-'+(bad==='name_ar'||bad==='name_en'?bad:bad));if(el)el.focus();return}
+ const btn=$('#savebtn');btn.disabled=true;btn.textContent=t('saving');
+ const want=[...document.querySelectorAll('input[name=coll]:checked')].map(x=>x.value);
+ try{
+  if(isNew){
+   const max=Math.max(0,...D.p.map(x=>x.sort_order));
+   const[np]=await api('products',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({...v,slug,sort_order:max+10})});
+   if(want.length)await api('product_collections',{method:'POST',body:JSON.stringify(want.map(c=>({product_id:np.id,collection_id:c})))});
+   await api('product_variants',{method:'POST',body:JSON.stringify([{product_id:np.id,size:null,stock_qty:null,sort_order:0}])});
+   UI.dirty=false;await loadAll();toast(t('created'));location.hash='#product-'+np.id;return}
+  await api('products?id=eq.'+id,{method:'PATCH',body:JSON.stringify(v)});
+  const cur=new Set((D.p.find(x=>x.id===id).product_collections||[]).map(c=>c.collection_id));
+  for(const c of cur)if(!want.includes(c))await api(`product_collections?product_id=eq.${id}&collection_id=eq.${c}`,{method:'DELETE'});
+  const add=want.filter(c=>!cur.has(c));if(add.length)await api('product_collections',{method:'POST',body:JSON.stringify(add.map(c=>({product_id:id,collection_id:c})))});
+  UI.dirty=false;await loadAll();toast(t('saved')+(v.status==='active'&&!(v.price_iqd>0)?' · '+t('liveNoPrice'):''));mountEdit(id)
+ }catch(e){const m=friendly(e);if(m)toast(m,true);btn.disabled=false;btn.textContent=t('save');if(isNew&&e.code==='23505')vErr('slug',t('vSlugUsed'))}}
+/* ---- categories ---- */
+function catHTML(){const c=UI.catEdit==='new'?{is_active:true,sort_order:(Math.max(0,...D.cats.map(x=>x.sort_order))+1)}:D.cats.find(x=>x.id===UI.catEdit),nw=UI.catEdit==='new';
+ return `<form id="cf" novalidate class="fld" style="border:1px solid var(--line);padding:1rem;margin-bottom:1rem"><div class="sec" style="margin-top:0">${nw?t('catAdd'):t('catEdit')}</div>
+ <div class="g2"><div class="fld"><label for="c-ar">${t('nameAr')}</label><input id="c-ar" dir="rtl" value="${esc(c.name_ar)}"><span class="ferr" id="e-c-ar"></span></div><div class="fld"><label for="c-en">${t('nameEn')}</label><input id="c-en" dir="ltr" value="${esc(c.name_en)}"><span class="ferr" id="e-c-en"></span></div></div>
+ <div class="fld"><label for="c-slug">${t('slug')}</label><input id="c-slug" dir="ltr" value="${esc(c.slug)}"${nw?'':' readonly'} autocapitalize="none"><span class="ferr" id="e-c-slug"></span></div>
+ <div class="g2"><div class="fld"><label for="c-par">${t('catParent')}</label><select id="c-par"><option value="">${t('catNone')}</option>${D.cats.filter(x=>x.id!==c.id&&!x.parent_id).map(x=>`<option value="${x.id}"${x.id===c.parent_id?' selected':''}>${esc(nmOf(x))}</option>`).join('')}</select></div><div class="fld"><label for="c-sort">${t('catSort')}</label><input id="c-sort" dir="ltr" inputmode="numeric" value="${c.sort_order}"></div></div>
+ <label class="chk"><input type="checkbox" id="c-act"${c.is_active?' checked':''}>${t('catActive')}</label>
+ <div style="display:flex;gap:.6rem;margin-top:.6rem"><button class="btn g" type="button" data-act="catcancel">${t('back')}</button><button class="btn" type="submit">${t('save')}</button></div></form>`}
+function catsView(){const used=id=>D.p.filter(p=>p.category_id===id).length;
+ return `<h1>${t('cats')}</h1><p><a class="btn g s" href="#products">${t('back')}</a> <button class="btn s" data-act="catnew">+ ${t('catAdd')}</button></p>${UI.catEdit?catHTML():''}<div>${D.cats.map(c=>{const par=D.cats.find(x=>x.id===c.parent_id);return `<div class="crow"><div><h3>${esc(nmOf(c))}</h3><div class="o" style="opacity:.6;font-size:.85rem">${par?esc(nmOf(par))+' › ':''}<span dir="ltr">${esc(c.slug)}</span> · ${used(c.id)} ${t('catUsed')}</div></div><div class="acts" style="margin:0;grid-column:auto"><label class="chk"><input type="checkbox" data-act="cattoggle" data-id="${c.id}"${c.is_active?' checked':''}>${t('catActive')}</label><button class="btn g s" data-act="catedit" data-id="${c.id}">${t('pEdit')}</button></div></div>`}).join('')}</div>`}
+async function mountCats(){const h=$('#pv');h.innerHTML=`<p class="soon">${t('loading')}</p>`;try{await loadAll()}catch(e){errBox(h,e);return}UI.dirty=false;h.innerHTML=catsView()}
+async function saveCat(){const nw=UI.catEdit==='new',g=s=>$(s).value.trim();['c-ar','c-en','c-slug'].forEach(k=>vErr(k,''));let bad=false;
+ const v={name_ar:g('#c-ar'),name_en:g('#c-en'),parent_id:$('#c-par').value||null,sort_order:numIn($('#c-sort').value)||0,is_active:$('#c-act').checked};
+ if(!v.name_ar){vErr('c-ar',t('vReq'));bad=true}if(!v.name_en){vErr('c-en',t('vReq'));bad=true}
+ const slug=g('#c-slug');if(nw){if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)){vErr('c-slug',t('vSlug'));bad=true}else if(D.cats.some(x=>x.slug===slug)){vErr('c-slug',t('vSlugUsed'));bad=true}}
+ if(bad)return;
+ try{if(nw)await api('categories',{method:'POST',body:JSON.stringify({...v,slug})});else await api('categories?id=eq.'+UI.catEdit,{method:'PATCH',body:JSON.stringify(v)});
+  UI.catEdit=null;UI.dirty=false;await loadAll();$('#pv').innerHTML=catsView();toast(t('catSaved'))}catch(e){toast(friendly(e),true)}}
+async function toggleCat(id,on,el){const c=D.cats.find(x=>x.id===id);if(!on&&D.p.some(p=>p.category_id===id&&p.status==='active')&&!confirm(t('catHideWarn'))){el.checked=true;return}
+ try{await api('categories?id=eq.'+id,{method:'PATCH',body:JSON.stringify({is_active:on})});c.is_active=on;toast(t('catSaved'))}catch(e){el.checked=!on;toast(friendly(e),true)}}
+function bClick(a,b){const id=b.dataset.id;
+ if(a==='chip'){UI.st=b.dataset.k;refreshList()}else if(a==='dup')dupProduct(id);else if(a==='dupone'){if(UI.dirty&&!confirm(t('discard')))return;UI.dirty=false;dupProduct(id)}
+ else if(a==='up')moveP(id,-1);else if(a==='down')moveP(id,1);else if(a==='reload')mount();
+ else if(a==='catnew'){UI.catEdit='new';$('#pv').innerHTML=catsView()}else if(a==='catedit'){UI.catEdit=id;$('#pv').innerHTML=catsView()}else if(a==='catcancel'){UI.catEdit=null;UI.dirty=false;$('#pv').innerHTML=catsView()}}
+/* ---- events ---- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='lang'){if(UI.dirty&&!confirm(t('discard')))return;UI.dirty=false;lang=b.dataset.l;sv('sw_admin_lang',lang);const em=$('#em')?$('#em').value:'';render();if(em&&$('#em'))$('#em').value=em}
+ else if(a==='out')logout(null)
+ else if(a==='pw'){const em=$('#em').value,pw=$('#pw').value;showPw=!showPw;render();$('#em').value=em;$('#pw').value=pw}
+ else bClick(a,b)});
+document.addEventListener('submit',async e=>{if(e.target.id==='pf'){e.preventDefault();saveProduct(e.target.dataset.id||null);return}if(e.target.id==='cf'){e.preventDefault();saveCat();return}if(e.target.id!=='lf')return;e.preventDefault();
+ const em=$('#em').value.trim(),pw=$('#pw').value;
+ if(!em||!pw){notice={k:'need',type:'e'};detail='';render();$('#em').value=em;return}
+ const btn=$('#gobtn');btn.disabled=true;btn.textContent=t('going');
+ await doLogin(em,pw)});
+let lastHash=location.hash,reverting=false;
+window.addEventListener('hashchange',()=>{if(reverting){reverting=false;return}
+ if(UI.dirty&&location.hash!==lastHash){if(!confirm(t('discard'))){reverting=true;location.hash=lastHash;return}UI.dirty=false}
+ lastHash=location.hash;if(S)render()});
+window.addEventListener('beforeunload',e=>{if(UI.dirty){e.preventDefault();e.returnValue=''}});
+document.addEventListener('input',e=>{const x=e.target;if(x.closest&&x.closest('#pf,#cf'))UI.dirty=true;
+ if(x.id==='q'){UI.q=x.value;refreshList()}
+ if(x.id==='f-slug')UI.slugTouched=true;
+ if(x.id==='f-name_en'&&!UI.slugTouched){const sl=$('#f-slug');if(sl&&!sl.readOnly)sl.value=slugify(x.value)}});
+document.addEventListener('change',e=>{const x=e.target;if(x.closest&&x.closest('#pf,#cf'))UI.dirty=true;
+ if(x.name==='status'){document.querySelectorAll('.seg label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked))}
+ if(x.dataset&&x.dataset.act==='st')setStatus(x.dataset.id,x.value,x);
+ if(x.dataset&&x.dataset.act==='cattoggle')toggleCat(x.dataset.id,x.checked,x)});
+/* ---- start: restore a saved session if it is still valid and still an admin ---- */
+(async()=>{
+ if(S){try{await fresh();if(await isAdmin()){bump();render();return}S=null;sv('sw_admin_session',null);notice={k:'notadmin',type:'i'}}catch(e){S=null;sv('sw_admin_session',null);notice=e.message==='SESSION_EXPIRED'?{k:'expired',type:'i'}:{k:'net',type:'e'};detail=e.message==='SESSION_EXPIRED'?'':String(e.message)}}
+ render()})();
+</script>
+</body>
+</html>
