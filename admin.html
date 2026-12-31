@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sideways Admin">
+<meta name="theme-color" content="#F5F2EC">
+<title>SIDEWAYS Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2EC;--fg:#111111;--sand:#DED8CD;--olive:#85856D;--line:#cdc6b8;--err:#B3261E;--ok:#3d6b3a;--pad:clamp(16px,4vw,40px)}
+@media(prefers-color-scheme:dark){:root{--bg:#111111;--fg:#F5F2EC;--sand:#26241f;--line:#3a3832;--err:#ff8a80;--ok:#9fd39b}}
+html[lang=ar]{--sans:'Readex Pro',system-ui,sans-serif}html[lang=en]{--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--sans);-webkit-text-size-adjust:100%;min-height:100svh}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.wm{font:700 1.5rem 'Playfair Display',Georgia,serif;letter-spacing:.18em;direction:ltr}
+.testbar{background:#A4553A;color:#fff;text-align:center;font-size:.78rem;padding:.4rem;letter-spacing:.03em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;background:var(--fg);color:var(--bg);border:1px solid var(--fg);cursor:pointer;font-weight:500}
+.btn[disabled]{opacity:.5;cursor:wait}.btn.g{background:none;color:var(--fg)}.btn.s{min-height:44px;padding:0 1rem;font-size:.9rem}
+.lang button{background:none;border:0;min-width:44px;min-height:44px;cursor:pointer;opacity:.5}.lang button[aria-pressed=true]{opacity:1;font-weight:700}
+/* login */
+.login{min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.login .bar{display:flex;justify-content:flex-end;padding:.5rem var(--pad)}
+.lg{width:min(27rem,100%);margin:auto;padding:1rem var(--pad) 4rem;display:grid;gap:1.4rem}
+.lg h1{margin:0;font-size:1.5rem;font-weight:500}.lg .sub{margin:0;opacity:.6;font-size:.92rem}
+.fld{display:grid;gap:.35rem;position:relative}.fld label{font-size:.9rem;opacity:.75}
+.fld input{width:100%;height:52px;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:0;border-bottom:1px solid var(--fg);border-radius:0;padding:0}
+.fld input[dir=ltr]{text-align:start}
+.pw .tg{position:absolute;inset-inline-end:0;bottom:4px;height:44px;min-width:60px;background:none;border:0;cursor:pointer;font-size:.85rem;opacity:.7;text-decoration:underline}
+.pw input{padding-inline-end:4.5rem}
+.msg{padding:.8rem 1rem;background:var(--sand);font-size:.92rem}.msg.e{border-inline-start:3px solid var(--err)}.msg.i{border-inline-start:3px solid var(--olive)}
+.det{display:block;opacity:.6;font-size:.78rem;margin-top:.3rem;direction:ltr;text-align:start}
+/* app shell */
+.app{min-height:100svh;display:grid;grid-template-areas:"top" "main";grid-template-rows:auto 1fr;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.top{grid-area:top;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--fg);display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:calc(.5rem + env(safe-area-inset-top)) var(--pad) .5rem}
+.top .who{display:flex;align-items:baseline;gap:.6rem}.top .who small{opacity:.55;letter-spacing:.06em}
+.tools{display:flex;align-items:center;gap:.2rem}
+@media(max-width:560px){.top{flex-wrap:wrap;row-gap:.2rem}.tools{width:100%;justify-content:space-between}}
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--fg);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:.55rem .2rem;min-height:64px;font-size:.78rem;opacity:.55}
+.tabs a[aria-current]{opacity:1;font-weight:700;box-shadow:inset 0 3px 0 var(--fg)}
+.tabs svg{width:24px;height:24px}
+main{grid-area:main;padding:1.5rem var(--pad) 2rem;max-width:62rem;width:100%}
+main h1{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:500;margin:0 0 1.2rem}
+.rows{border-top:1px solid var(--line)}.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);min-height:56px}
+.row b{font-weight:500}.ok{color:var(--ok)}.bad{color:var(--err)}
+.soon{padding:2rem 0;opacity:.7}
+@media(min-width:900px){
+ .app{grid-template-areas:"top top" "nav main";grid-template-columns:15rem 1fr;grid-template-rows:auto 1fr;padding-bottom:0}
+ .tabs{position:sticky;top:64px;bottom:auto;inset-inline:auto;z-index:4;grid-area:nav;align-self:start;display:grid;grid-template-columns:1fr;border-top:0;align-self:start;align-content:start;padding:1rem 0}
+ .tabs a{grid-template-columns:24px 1fr;justify-items:start;align-items:center;gap:.8rem;padding:.9rem 1.4rem;font-size:1rem;min-height:56px}
+ .tabs a[aria-current]{box-shadow:inset 3px 0 0 var(--fg)}[dir=rtl] .tabs a[aria-current]{box-shadow:inset -3px 0 0 var(--fg)}
+ main{padding-top:2rem;border-inline-start:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* ====== CONNECTION (public values only; the secret/service key is never used here) ====== */
+const SB={url:"https://doibgpvpnmcdvwhjrzcp.supabase.co",key:"sb_publishable_bXIZFfG2APhmWjJPv_vYCw_XiY4-vPF"};
+const TEST=true, IDLE_MS=60*60*1000; /* auto sign-out after 60 minutes without touching the screen */
+const T={ar:{
+ dir:'rtl',title:'لوحة إدارة سايدويز',signin:'تسجيل الدخول',sub:'ادخل بحساب الإدارة الخاص بك.',email:'البريد الإلكتروني',pass:'كلمة المرور',show:'إظهار',hide:'إخفاء',go:'دخول',going:'جارٍ الدخول…',out:'خروج',store:'المتجر',
+ home:'الرئيسية',products:'المنتجات',orders:'الطلبات',settings:'الإعدادات',welcome:'أهلاً بك',connected:'الاتصال بقاعدة البيانات',adminok:'حسابك مفعّل كمسؤول',cp:'المنتجات في قاعدة البيانات (كل الحالات)',co:'الطلبات المحفوظة',checking:'جارٍ الفحص…',working:'يعمل',failed:'لا يعمل',
+ soonP:'إدارة المنتجات (إضافة، تعديل، أرشفة، صور، مخزون) تُضاف في المراحل B إلى D.',soonO:'إدارة الطلبات والإحصائيات تُضاف في المراحل E وF.',soonS:'إعدادات المتجر والأمان تُضاف في المرحلة G.',soon:'قريباً',
+ need:'اكتب البريد الإلكتروني وكلمة المرور.',bad:'البريد الإلكتروني أو كلمة المرور غير صحيحة.',many:'محاولات كثيرة. انتظر دقيقة ثم جرّب مرة ثانية.',net:'تعذّر الاتصال. افتح هذه الصفحة في Safari (وليس داخل Claude) وتأكد من الإنترنت.',notadmin:'هذا الحساب ليس حساب إدارة، تم تسجيل الخروج.',expired:'انتهت الجلسة. سجّل الدخول من جديد.',idle:'تم تسجيل الخروج لعدم النشاط. سجّل الدخول من جديد.',gen:'صار خطأ. جرّب مرة ثانية.',unconf:'الحساب غير مفعّل بعد.',provoff:'تسجيل الدخول بالبريد وكلمة المرور مغلق في إعدادات Supabase. فعّل مزوّد Email (وأبقِ خيار السماح بمستخدمين جدد مغلقاً).',banned:'هذا الحساب موقوف.',key:'مفتاح الاتصال بقاعدة البيانات غير مقبول. أرسل سطر Details إلى Claude.',srv:'خدمة Supabase فيها مشكلة مؤقتة. جرّب بعد دقيقة.',adminfail:'تم الدخول لكن تعذّر التحقق من صلاحية الإدارة. جرّب مرة ثانية.'},
+en:{
+ dir:'ltr',title:'SIDEWAYS Admin',signin:'Sign in',sub:'Sign in with your admin account.',email:'Email',pass:'Password',show:'Show',hide:'Hide',go:'Sign in',going:'Signing in…',out:'Sign out',store:'Store',
+ home:'Home',products:'Products',orders:'Orders',settings:'Settings',welcome:'Welcome',connected:'Database connection',adminok:'Your account is active as admin',cp:'Products in the database (all statuses)',co:'Saved orders',checking:'Checking…',working:'Working',failed:'Not working',
+ soonP:'Product management (add, edit, archive, photos, stock) arrives in Phases B to D.',soonO:'Orders and statistics arrive in Phases E and F.',soonS:'Store settings and security arrive in Phase G.',soon:'Coming soon',
+ need:'Enter your email and password.',bad:'Email or password is incorrect.',many:'Too many attempts. Wait a minute and try again.',net:'Could not connect. Open this page in Safari (not inside Claude) and check your internet.',notadmin:'This account is not an admin account. You were signed out.',expired:'Your session ended. Please sign in again.',idle:'Signed out after a period of no activity. Please sign in again.',gen:'Something went wrong. Please try again.',unconf:'This account is not confirmed yet.',provoff:'Email and password sign-in is switched off in Supabase. Turn the Email provider on (keep new sign-ups off).',banned:'This account is suspended.',key:'The database connection key was not accepted. Send the Details line to Claude.',srv:'Supabase has a temporary problem. Try again in a minute.',adminfail:'Signed in, but the admin check failed. Please try again.'}};
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},sv=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let lang=ld('sw_admin_lang','ar');if(!T[lang])lang='ar';
+let S=ld('sw_admin_session',null),notice=null,detail='',showPw=false;
+const t=k=>T[lang][k];
+/* ---- Supabase Auth (plain web requests, no library) ---- */
+async function authCall(path,body,token){
+ const r=await fetch(SB.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});
+ const raw=await r.text();let j={};try{j=JSON.parse(raw)}catch(e){}
+ if(!r.ok)throw Object.assign(new Error(j.msg||j.error_description||j.message||raw.slice(0,80)||('HTTP '+r.status)),{status:r.status,code:j.error_code||j.error||''});
+ return j}
+function setSession(j){S={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),email:(j.user&&j.user.email)||(S&&S.email)||''};sv('sw_admin_session',S)}
+async function refreshNow(){try{setSession(await authCall('token?grant_type=refresh_token',{refresh_token:S.refresh_token}))}catch(e){throw new Error('SESSION_EXPIRED')}}
+async function fresh(){if(S.expires_at-Date.now()/1000<90)await refreshNow()}
+/* ---- data access as the signed-in admin (the database decides what is allowed) ---- */
+async function api(path,o={},raw){
+ await fresh();
+ const go=()=>fetch(SB.url+'/rest/v1/'+path,{method:o.method||'GET',headers:{apikey:SB.key,Authorization:'Bearer '+S.access_token,'Content-Type':'application/json',...(o.headers||{})},body:o.body});
+ let r=await go();if(r.status===401){await refreshNow();r=await go()}
+ if(!r.ok&&!raw)throw new Error('HTTP '+r.status);
+ return raw?r:r.json()}
+async function total(table){const r=await api(table+'?select=id',{headers:{Prefer:'count=exact',Range:'0-0'}},true);if(!r.ok)throw new Error('HTTP '+r.status);const cr=r.headers.get('content-range');if(cr&&cr.includes('/'))return cr.split('/')[1];return (await api(table+'?select=id')).length}
+const isAdmin=async()=>(await api('rpc/is_admin',{method:'POST',body:'{}'}))===true;
+/* ---- sign in / out ---- */
+async function logout(reason){
+ const tok=S&&S.access_token;S=null;sv('sw_admin_session',null);clearTimeout(idleT);
+ if(tok){try{await authCall('logout',null,tok)}catch(e){}}
+ notice=reason?{k:reason,type:reason==='expired'||reason==='idle'||reason==='notadmin'?'i':'e'}:null;detail='';render()}
+let idleT;const bump=()=>{clearTimeout(idleT);if(S)idleT=setTimeout(()=>logout('idle'),IDLE_MS)};
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,bump,{passive:true}));
+async function doLogin(email,password){
+ notice=null;detail='';let stage='signin';
+ try{
+  setSession(await authCall('token?grant_type=password',{email,password}));
+  stage='admincheck';
+  if(!(await isAdmin())){await logout('notadmin');return}
+  bump();location.hash='#home';render()
+ }catch(e){
+  S=null;sv('sw_admin_session',null);
+  const c=(e.code||'')+'',m=e.message||'';let k='gen';
+  if(e instanceof TypeError)k='net';
+  else if(stage==='admincheck')k='adminfail';
+  else if(c==='email_provider_disabled'||/logins are disabled|provider.*disabled/i.test(m))k='provoff';
+  else if(c==='invalid_credentials'||/invalid login credentials/i.test(m))k='bad';
+  else if(c==='user_banned'||/banned/i.test(m))k='banned';
+  else if(/not_confirmed/.test(c)||/not confirmed/i.test(m))k='unconf';
+  else if(e.status===429||/rate_limit/.test(c))k='many';
+  else if(e.status===401||/api key|apikey|no_authorization/i.test(c+m))k='key';
+  else if(e.status>=500)k='srv';
+  notice={k,type:'e'};detail=e instanceof TypeError?'Failed to fetch':('HTTP '+(e.status||'-')+' · '+(c||'no code')+' · '+m);
+  render()}}
+/* ---- screens ---- */
+const ICON={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',products:'<path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/>',orders:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'};
+const route=()=>{const h=(location.hash||'#home').slice(1);return ICON[h]?h:'home'};
+function loginView(){
+ return `<div class="login">${TEST?'<div class="testbar">TEST COPY · not the live store</div>':''}<div class="bar"><div class="lang" role="group" aria-label="Language"><button data-act="lang" data-l="ar" aria-pressed="${lang==='ar'}">AR</button><button data-act="lang" data-l="en" aria-pressed="${lang==='en'}">EN</button></div></div>
+ <form class="lg" id="lf" novalidate><div class="wm">SIDEWAYS</div><div><h1>${t('signin')}</h1><p class="sub">${t('sub')}</p></div>
+ ${notice?`<div class="msg ${notice.type}" role="alert">${t(notice.k)}${detail?`<span class="det">Details: ${esc(detail)}</span>`:''}</div>`:''}
+ <div class="fld"><label for="em">${t('email')}</label><input id="em" name="email" type="email" dir="ltr" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
+ <div class="fld pw"><label for="pw">${t('pass')}</label><input id="pw" name="password" type="${showPw?'text':'password'}" dir="ltr" autocomplete="current-password" required><button type="button" class="tg" data-act="pw">${showPw?t('hide'):t('show')}</button></div>
+ <button class="btn" type="submit" id="gobtn">${t('go')}</button></form></div>`}
+function appView(){
+ const r=route();
+ const tab=k=>`<a href="#${k}"${r===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg><span>${t(k)}</span></a>`;
+ let body='';
+ if(r==='home')body=`<h1>${t('welcome')}</h1><div class="rows"><div class="row"><span>${t('connected')}</span><b id="st-c">${t('checking')}</b></div><div class="row"><span>${t('adminok')}</span><b id="st-a" dir="ltr">${esc(S.email)}</b></div><div class="row"><span>${t('cp')}</span><b id="c-p">…</b></div><div class="row"><span>${t('co')}</span><b id="c-o">…</b></div></div>`;
+ else body=`<h1>${t(r)}</h1><p class="soon">${t('soon')} — ${t(r==='products'?'soonP':r==='orders'?'soonO':'soonS')}</p>`;
+ return `${TEST?'<div class="testbar">TEST COPY · not the live store</div>':''}<div class="app"><header class="top"><div class="who"><span class="wm">SIDEWAYS</span><small>ADMIN</small></div><div class="tools"><a class="btn g s" href="./">${t('store')}</a><div class="lang" role="group" aria-label="Language"><button data-act="lang" data-l="ar" aria-pressed="${lang==='ar'}">AR</button><button data-act="lang" data-l="en" aria-pressed="${lang==='en'}">EN</button></div><button class="btn g s" data-act="out">${t('out')}</button></div></header>
+ <nav class="tabs" aria-label="Main">${tab('home')}${tab('products')}${tab('orders')}${tab('settings')}</nav><main>${body}</main></div>`}
+async function loadHome(){
+ try{const[p,o]=await Promise.all([total('products'),total('orders')]);const c=$('#st-c');if(!c)return;c.textContent=t('working');c.className='ok';$('#c-p').textContent=p;$('#c-o').textContent=o}
+ catch(e){if(e.message==='SESSION_EXPIRED'){logout('expired');return}const c=$('#st-c');if(c){c.textContent=t('failed')+' ('+e.message+')';c.className='bad'}}}
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=T[lang].dir;document.title=t('title');
+ $('#root').innerHTML=S?appView():loginView();
+ if(S&&route()==='home')loadHome()}
+/* ---- events ---- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='lang'){lang=b.dataset.l;sv('sw_admin_lang',lang);const em=$('#em')?$('#em').value:'';render();if(em&&$('#em'))$('#em').value=em}
+ else if(a==='out')logout(null)
+ else if(a==='pw'){const em=$('#em').value,pw=$('#pw').value;showPw=!showPw;render();$('#em').value=em;$('#pw').value=pw}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();
+ const em=$('#em').value.trim(),pw=$('#pw').value;
+ if(!em||!pw){notice={k:'need',type:'e'};detail='';render();$('#em').value=em;return}
+ const btn=$('#gobtn');btn.disabled=true;btn.textContent=t('going');
+ await doLogin(em,pw)});
+window.addEventListener('hashchange',()=>{if(S)render()});
+/* ---- start: restore a saved session if it is still valid and still an admin ---- */
+(async()=>{
+ if(S){try{await fresh();if(await isAdmin()){bump();render();return}S=null;sv('sw_admin_session',null);notice={k:'notadmin',type:'i'}}catch(e){S=null;sv('sw_admin_session',null);notice=e.message==='SESSION_EXPIRED'?{k:'expired',type:'i'}:{k:'net',type:'e'};detail=e.message==='SESSION_EXPIRED'?'':String(e.message)}}
+ render()})();
+</script>
+</body>
+</html>
